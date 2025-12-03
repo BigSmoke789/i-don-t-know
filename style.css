@@ -1,0 +1,73 @@
+body {
+    /* الخلفية الوردية */
+    background-color: #fce4ec; /* لون وردي فاتح وجميل */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* لإخفاء أي جزء زائد من القلوب خارج الشاشة */
+}
+
+.container {
+    text-align: center;
+}
+
+.press-button {
+    /* الزر الأحمر الكبير */
+    background-color: #e53935; /* لون أحمر جذاب */
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s, background-color 0.3s;
+}
+
+.press-button:hover {
+    background-color: #c62828;
+    transform: translateY(-2px);
+}
+
+#message {
+    /* تنسيق العبارة التي ستظهر */
+    font-size: 3em;
+    color: #d81b60; /* لون أحمر غامق للعبارة */
+    font-weight: bolder;
+    margin-top: 30px;
+    opacity: 1; /* ستتم إدارة الرؤية عبر JavaScript */
+    transition: opacity 1s ease-in-out;
+}
+
+.hidden {
+    /* حالة الإخفاء الأولية للعبارة */
+    opacity: 0 !important;
+    height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* تنسيق القلب المتساقط */
+.heart {
+    position: absolute;
+    color: #e53935; /* لون القلب */
+    font-size: 1.5em;
+    pointer-events: none; /* لضمان عدم تأثيرها على التفاعل */
+    animation: fall linear forwards;
+    z-index: 1000;
+    /* التعديل لتبدأ القلوب من 50 بكسل فوق الحافة العلوية */
+    top: -50px; 
+}
+
+/* حركة السقوط باستخدام Keyframes */
+@keyframes fall {
+    to {
+        transform: translateY(105vh); /* يسقط لأبعد من الجزء المرئي */
+        opacity: 0;
+    }
+}
